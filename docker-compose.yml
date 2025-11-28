@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: dd_db
+
+  backend:
+    image: <your-dockerhub-username>/mean-backend:latest
+    # for local dev you can also build from Dockerfile:
+    # build: ./backend
+    container_name: backend
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/dd_db
+    depends_on:
+      - mongo
+
+  frontend:
+    image: <your-dockerhub-username>/mean-frontend:latest
+    # build: ./frontend
+    container_name: frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80" # whole app on port 80
+
+volumes:
+  mongo_data:

@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+# Set working dir
+WORKDIR /usr/src/app
+
+# Install deps
+COPY package*.json ./
+RUN npm install 
+RUN npm install 
+
+# Copy source
+COPY . .
+
+# Env (override in docker-compose if needed)
+ENV PORT=3000
+# Example Mongo connection; override with env later
+ENV MONGO_URI=mongodb://mongo:27017/dd_db
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
